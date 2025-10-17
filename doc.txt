@@ -1,2 +1,17 @@
-gcc -o kmeans_features main.c readfile.c -lm
-# run this to run kmeans algorithm
+gcc -o train train_kmeans.c readfile.c -lm
+# run this to run kmeans algorithm train algo this will create an centroids.txt where all centroids according to the albel will be assigned (code book generation)
+
+gcc -o data dataconv.c readfile.c -lm
+# this basically converts this combines all the train test sequence into .seq format so in train for every class one .seq file where every line is an mffcc audio file
+
+./combine_test all_test.seq test_1.seq test_4.seq test_6.seq test_o.seq test_z.seq
+combines all the test.seq into a single .seq file so that helpful for testing
+
+./train_hmm train_o.seq 1234 3 100 0.1
+
+# this is for trianing an hmm with randomly initialized . 100 is number of clusters . 3 states possible for each 
+
+./test_hmm all_test.seq train_z.seq.hmm
+#after training you may see a trainn_1.seq.hmm this is the model likewise for all digits get one 
+
+
