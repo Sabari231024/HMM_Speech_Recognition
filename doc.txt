@@ -1,0 +1,2 @@
+gcc -o kmeans_features main.c readfile.c -lm
+# run this to run kmeans algorithm
